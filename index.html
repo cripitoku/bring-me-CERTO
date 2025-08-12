@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bring Me The Horizon - Site Completo</title>
+    <style>
+        /* Reset e Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+
+
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+
+
+
+        a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+
+
+
+        /* Header */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+
+
+
+        .logo img {
+            height: 50px;
+        }
+
+
+
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+
+
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+
+
+
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+
+
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+
+
+
+        nav ul li a.active {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+
+
+
+
+        /* Main Content */
+        main {
+            min-height: 80vh;
+        }
+
+
+
+
+        /* Home Page Styles */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x1080');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+
+
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+
+
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: 500;
+        }
+
+
+
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+
+
+
+        .latest-news {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+
+
+        .latest-news h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .latest-news article {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+
+
+
+        .latest-news article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+
+
+
+        .latest-news h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+
+
+
+        .news-date {
+            display: block;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 0.5rem;
+        }
+
+
+
+
+        .video-spotlight {
+            padding: 3rem 2rem;
+            background-color: #ecf0f1;
+            text-align: center;
+        }
+
+
+
+
+        .video-spotlight h2 {
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+
+
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+
+
+
+        /* About Page Styles */
+        .band-history {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: none;
+        }
+
+
+
+
+        .band-history h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding-left: 2rem;
+        }
+
+
+
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #3498db;
+        }
+
+
+
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+
+
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #2c3e50;
+            border: 4px solid #3498db;
+        }
+
+
+
+
+        .members {
+            margin-top: 3rem;
+        }
+
+
+
+
+        .members h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+
+
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+
+
+
+        .member {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+
+
+
+        .member:hover {
+            transform: translateY(-5px);
+        }
+
+
+
+
+        .member img {
+            width: 100%;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+
+
+
+        /* Discography Page Styles */
+        .discography {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: none;
+        }
+
+
+
+
+        .discography h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .album {
+            display: flex;
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+
+
+
+        .album-cover {
+            flex: 0 0 300px;
+        }
+
+
+
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+
+
+        .album-info {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+
+
+
+        .album-info h2 {
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+
+
+
+        .tracklist {
+            margin: 1rem 0;
+            list-style-position: inside;
+        }
+
+
+
+
+        .tracklist li {
+            margin-bottom: 0.5rem;
+        }
+
+
+
+
+        .album-description {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+
+
+
+        /* Contact Page Styles */
+        .contact-form {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+
+
+
+        .contact-form h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .contact-form p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #7f8c8d;
+        }
+
+
+
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+
+
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+
+
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+
+
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+
+
+
+        .form-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+
+
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+
+
+
+        .success-message {
+            background-color: #2ecc71;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+
+
+
+        .contact-info {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: none;
+        }
+
+
+
+
+        .contact-info h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+
+
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+
+
+
+        .contact-method {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+
+
+
+        .contact-method h3 {
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+
+
+
+        .social-contacts {
+            list-style: none;
+        }
+
+
+
+
+        .social-contacts li {
+            margin-bottom: 0.5rem;
+        }
+
+
+
+
+        .social-contacts a {
+            color: #2c3e50;
+            transition: color 0.3s;
+        }
+
+
+
+
+        .social-contacts a:hover {
+            color: #3498db;
+        }
+
+
+
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+
+
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+
+
+
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+
+
+
+        .social-links a:hover {
+            color: #3498db;
+        }
+
+
+
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+           
+            nav ul {
+                margin-top: 1rem;
+            }
+           
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+           
+            .album {
+                flex-direction: column;
+            }
+           
+            .album-cover {
+                flex: 0 0 auto;
+            }
+        }
+
+
+
+
+        /* Active Page */
+        .active-page {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://i.pinimg.com/736x/c8/7e/d2/c87ed2ef072c2b5b2963ee5be0dd87dc.jpg" alt="Bring Me The Horizon Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">Sobre</a></li>
+                <li><a href="#" onclick="showPage('discography')">Discografia</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="active-page">
+            <section class="hero">
+                <h1>Bring Me The Horizon</h1>
+                <p>Uma jornada através do metalcore, rock alternativo e evolução musical</p>
+                <a href="#" onclick="showPage('about')" class="btn">Conheça a banda</a>
+            </section>
+
+
+
+
+            <section class="latest-news">
+                <h2>Últimas Notícias</h2>
+                <article>
+                    <h3>Novo Álbum Adicionado</h3>
+                    <p>A banda lançou seu álbum mais recente - Post human Nex Gen - em 2024.</p>
+                    <span class="news-date">15/03/2024</span>
+                </article>
+                <article>
+                    <h3>Turnê Mundial 2024</h3>
+                    <p>BMTH realizou diversas turnês na América do Sul nesse último ano, inclusive no Brasil.</p>
+                    <span class="news-date">10/02/2024</span>
+                </article>
+            </section>
+
+
+
+
+       <section class="video-spotlight">
+                <h2>Destaque do Mês</h2>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/LxxlN_FhLac" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+        </section>
+
+
+
+
+        <!-- About Page -->
+        <section id="about" class="band-history">
+            <h1>Sobre a Banda</h1>
+            <article>
+                <h2>História</h2>
+                <p>Bring Me The Horizon é uma banda britânica de rock formada em Sheffield em 2004. O grupo é composto atualmente pelo vocalista Oliver Sykes, o guitarrista Lee Malia, o baixista Matt Kean, o baterista Matt Nicholls e o tecladista Jordan Fish.</p>
+               
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>2004-2006: Formação e primeiros anos</h3>
+                        <p>A banda foi formada por um grupo de amigos em Sheffield. Seu nome é inspirado em uma fala do filme Piratas do Caribe, realizada por Johnny Depp, o ator que intrepretava Jack Sparrow -  "Now, bring me that horizon".</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2006-2009: Count Your Blessings e Suicide Season</h3>
+                        <p>O primeiro álbum completo, "Count Your Blessings", foi lançado em 2006. "Suicide Season" (2008) marcou uma evolução no som da banda.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2010-2015: There Is a Hell... e Sempiternal</h3>
+                        <p>Período de maior reconhecimento com álbuns aclamados pela crítica e expansão do público.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2015-2023: That's the Spirit e Amo</h3>
+                        <p>A banda continuou a evoluir seu som, incorporando elementos eletrônicos e pop em seu metalcore original.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2024-2025: POST HUMAN: NeX GEn e lofiles</h4>
+                        <p>Uma continuação do álbum ''POST HUMAN: SURVIVAL HORROR'' e a adaptação das suas músicas para o estilo    lo-fi. </p>
+                    </div>
+                </div>
+            </article>
+
+
+
+
+            <article class="members">
+                <h2>Integrantes</h2>
+                <div class="member-grid">
+                    <div class="member">
+                        <img src="https://www.nme.com/wp-content/uploads/2023/08/bring-me-the-horizon-oli-sykes-scott-legato-1-696x442.jpg" alt="Oliver Sykes">
+                        <h3>Oliver Sykes</h3>
+                        <p>Vocalista (2004-presente)</p>
+                    </div>
+                    <div class="member">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Lee_Malia_-_2007.jpg/250px-Lee_Malia_-_2007.jpg" alt="Lee Malia">
+                        <h3>Lee Malia</h3>
+                        <p>Guitarrista (2004-presente)</p>
+                    </div>
+                    <div class="member">
+                        <img src="https://i.pinimg.com/736x/3c/09/dc/3c09dc9cdaa913290876eb006b461bdd.jpg" alt="Matt Kean">
+                        <h3>Matt Kean</h3>
+                        <p>Baixista (2004-presente)</p>
+                    </div>
+                    <div class="member">
+                        <img src="https://cdn.mos.cms.futurecdn.net/fMVVfjRZnaruYJhvXubQQk.jpg" alt="Matt Nicholls">
+                        <h3>Matt Nicholls</h3>
+                        <p>Baterista (2004-presente)</p>
+                    </div>
+                    <div class="member">
+                        <img src="https://spaces.rocksound.tv/uploads/2023/12/jordan_bmth.jpg" alt="Jordan Fish">
+                        <h3>Jordan Fish</h3>
+                        <p>Tecladista (2012-presente)</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+
+
+
+   <section id="discography" class="discography">
+  <h1 class="titulo-discografia">Discografia</h1>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://m.media-amazon.com/images/I/814bqOUot0L._UF894,1000_QL80_.jpg" alt="Count Your Blessings">
+    </div>
+    <div class="album-info">
+      <h2>Count Your Blessings (2006)</h2>
+      <ul class="tracklist">
+        <li>1. Pray for Plagues</li>
+        <li>2. Tell Slater Not to Wash His Dick</li>
+        <li>3. For Stevie Wonder's Eyes Only (Braille)</li>
+        <li>4. A Lot Like Vegas</li>
+        <li>5. Black & Blue</li>
+      </ul>
+      <p class="album-description">O álbum de estreia da banda, marcado por um deathcore pesado e letras agressivas.</p>
+    </div>
+  </div>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/4/4f/Suicide_Season.png/250px-Suicide_Season.png" alt="Suicide Season">
+    </div>
+    <div class="album-info">
+      <h2>Suicide Season (2008)</h2>
+      <ul class="tracklist">
+        <li>1. The Comedown</li>
+        <li>2. Chelsea Smile</li>
+        <li>3. It Was Written in Blood</li>
+        <li>4. Death Breath</li>
+        <li>5. Football Season Is Over</li>
+      </ul>
+      <p class="album-description">Marcou uma transição para um som mais melódico, ainda mantendo a agressividade.</p>
+    </div>
+  </div>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://i.discogs.com/zw3Xuw7fQpXzWvUZf-znAQzELepkGfIs0OOjQThm6pg/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0MjMz/NTctMTY2NTMyNjA3/NC05MDU5LmpwZWc.jpeg" alt="There Is a Hell...">
+    </div>
+    <div class="album-info">
+      <h2>There Is a Hell... (2010)</h2>
+      <ul class="tracklist">
+        <li>1. Crucify Me</li>
+        <li>2. Anthem</li>
+        <li>3. It Never Ends</li>
+        <li>4. Fuck</li>
+        <li>5. Don't Go</li>
+      </ul>
+      <p class="album-description">Álbum conceitual com colaborações e uma abordagem mais experimental.</p>
+    </div>
+  </div>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/3/39/Sempiternal.png/250px-Sempiternal.png" alt="Sempiternal">
+    </div>
+    <div class="album-info">
+      <h2>Sempiternal (2013)</h2>
+      <ul class="tracklist">
+        <li>1. Can You Feel My Heart</li>
+        <li>2. Shadow Moses</li>
+        <li>3. Sleepwalking</li>
+        <li>4. Go to Hell, for Heaven's Sake</li>
+        <li>5. House of Wolves</li>
+      </ul>
+      <p class="album-description">Considerado por muitos como o melhor trabalho da banda, com elementos eletrônicos.</p>
+    </div>
+  </div>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bb/dc/1d/bbdc1dda-00d3-f989-0599-543da601acaf/886445386097.jpg/1200x630bf-60.jpg" alt="That's the Spirit">
+    </div>
+    <div class="album-info">
+      <h2>That's the Spirit (2015)</h2>
+      <ul class="tracklist">
+        <li>1. Doomed</li>
+        <li>2. Happy Song</li>
+        <li>3. Throne</li>
+        <li>4. True Friends</li>
+        <li>5. Drown</li>
+      </ul>
+      <p class="album-description">Mudança radical para um som mais acessível, com influências de rock alternativo.</p>
+    </div>
+  </div>
+
+
+  <div class="album">
+    <div class="album-cover">
+      <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/2/2c/Post_Human-_Nex_Gen.png/250px-Post_Human-_Nex_Gen.png" alt="POST HUMAN: NeX GEn">
+    </div>
+    <div class="album-info">
+      <h2>POST HUMAN: NeX GEn (2024)</h2>
+      <ul class="tracklist">
+        <li>1. Top 10 staTues tHat CriEd bloOd</li>
+        <li>2. DArkSide</li>
+        <li>3. YOUtopia</li>
+        <li>4. sTraNgeRs</li>
+        <li>5. Kool-Aid</li>
+      </ul>
+      <p class="album-description">Novo álbum com sonoridade futurista e experimental.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+        <!-- Contact Page -->
+        <section id="contact" class="contact-form">
+    <h1>Entre em Contato</h1>
+    <p>Envie sua mensagem, dúvida ou sugestão sobre a banda.</p>
+
+
+    <!-- Botão para redirecionar para o Google Forms -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScWbLHYhWyXrvG6WaepqQgwyNdnes3eodhjRYSMGxMjToDbfQ/viewform?usp=header"
+       target="_blank"
+       style="display:inline-block; padding:12px 24px; background-color:#007BFF; color:#fff; border-radius:8px; text-decoration:none; font-weight:bold; font-size:16px;">
+       Preencher formulário no Google
+    </a>
+</section>
+
+
+
+
+               
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+           
+            <div id="successMessage" class="success-message"></div>
+        </section>
+       
+        <section id="contact-info" class="contact-info">
+            <h2>Outras Formas de Contato</h2>
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <h3>Redes Sociais</h3>
+                    <ul class="social-contacts">
+                        <li><a href="https://www.facebook.com/bmthofficial" target="_blank">Facebook</a></li>
+                        <li><a href="https://twitter.com/bmthofficial" target="_blank">Twitter</a></li>
+                        <li><a href="https://www.instagram.com/bringmethehorizon/" target="_blank">Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="contact-method">
+                    <h3>Site Oficial</h3>
+                    <p><a href="https://www.bringmethehorizon.co.uk" target="_blank">bringmethehorizon.co.uk</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+    <footer>
+        <p>&copy; 2025 Bring Me The Horizon Fan Site - Projeto Escolar</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/bmthofficial" target="_blank">Facebook</a>
+            <a href="https://twitter.com/bmthofficial" target="_blank">Twitter</a>
+            <a href="https://www.instagram.com/bringmethehorizon/" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+
+
+
+    <script>
+        // Função para alternar entre páginas
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+           
+            // Mostrar a página selecionada
+            document.getElementById(pageId).classList.add('active-page');
+           
+            // Atualizar menu ativo
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+           
+            // Mostrar seção de contato adicional se for a página de contato
+            if (pageId === 'contact') {
+                document.getElementById('contact-info').classList.add('active-page');
+            }
+           
+            // Rolar para o topo
+            window.scrollTo(0, 0);
+        }
+
+
+
+
+        // Validação do formulário
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+           
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+               
+                // Reset error messages
+                document.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                    el.textContent = '';
+                });
+               
+                // Hide success message
+                successMessage.style.display = 'none';
+               
+                // Validate form
+                let isValid = true;
+               
+                // Name validation
+                const name = document.getElementById('name');
+                if (name.value.trim() === '') {
+                    showError('nameError', 'Por favor, insira seu nome');
+                    isValid = false;
+                } else if (name.value.trim().length < 3) {
+                    showError('nameError', 'O nome deve ter pelo menos 3 caracteres');
+                    isValid = false;
+                }
+               
+                // Email validation
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.value.trim() === '') {
+                    showError('emailError', 'Por favor, insira seu e-mail');
+                    isValid = false;
+                } else if (!emailRegex.test(email.value)) {
+                    showError('emailError', 'Por favor, insira um e-mail válido');
+                    isValid = false;
+                }
+               
+                // Message validation
+                const message = document.getElementById('message');
+                if (message.value.trim() === '') {
+                    showError('messageError', 'Por favor, insira sua mensagem');
+                    isValid = false;
+                } else if (message.value.trim().length < 10) {
+                    showError('messageError', 'A mensagem deve ter pelo menos 10 caracteres');
+                    isValid = false;
+                }
+               
+                // If form is valid
+                if (isValid) {
+                    // In a real application, you would send the data to a server here
+                    // For this example, we'll just show a success message
+                   
+                    successMessage.textContent = 'Mensagem enviada com sucesso! Obrigado pelo seu contato.';
+                    successMessage.style.display = 'block';
+                   
+                    // Optional: Clear form fields
+                    contactForm.reset();
+                   
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+           
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
+
